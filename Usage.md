@@ -18,27 +18,31 @@ This is a good point to interject a clarification or two for those that have rea
 
 * All subscription requests are called handshakes.
 * The handshake-handshake is a specific type of handshake (ugh, headache).
-* Despite what the documentation says, you do not _have_ to send a handshake-handshake in order to subscribe to the other type of updates.
+* Despite what the documentation says, you do not _have_ to send a handshake-handshake in order to subscribe to the other type of updates (at least on PS4).
 
 AC specifies four types of handshakes, each of which have their own response type:
 
 | Handshake Type | Response Type      | Frequency       | Description                                                                                                    |
 | ---            | ---                | ---             | ---                                                                                                            |
-| Handshake      | Handshake Response | Single          | Sent once in response to a `handshake` handshake. Contains basic information about the car, driver, and track. |
+| Handshake      | Handshake Response | Single          | Sent once in response to a handshake-handshake. Contains basic information about the car, driver, and track. |
 | Update         | Car Info           | Continuous      | Contains detailed telemetry info, as well as some lap timing information.                                      |
 | Spot           | Lap Info           | Event Triggered | Contains driver, car, and lap time information.                                                                |
 | Dismiss        | None, duh!         | None            | Tells AC to stop sending updates.                                                                              |
 
-
-AC Telemetry provides an interface to send a handshake, update, and dismiss types, with plans to add spot in the future.
-
 The [AC Remote Telemetry Documentation](https://docs.google.com/document/d/1KfkZiIluXZ6mMhLWfDX1qAGbvhGRC3ZUzjVIt5FQpp4/pub) provides full details about what data is included in each response type. I have gone the extra mile (you're welcome) in commenting my implementation of the structs in the classes found in `/lib/ac_telemetry/bin_formats/`.
+
+## How AC Telemetry (a.k.a. this app) Works
+
+In a nutshell, AC Telemetry does two things:
+
+* Provides a CLI interface to send a handshakes (of all types) to a device running AC.
+* Receives responses and writes them to STDOUT after passing them through a formatter.
 
 ## Logging Some Telemetry
 
-To start the application, execute it at a terminal prompt, and pass your device's IP address. 
+To start the application, execute it at a terminal prompt, and be sure to pass your device's IP address.
 
-> **Side note for PS4 users**
+> **PS4 Users**
 > 
 > To find your PS4 IP:
 > 
@@ -46,6 +50,15 @@ To start the application, execute it at a terminal prompt, and pass your device'
 > 2. Network
 > 3. View Connection Status
 > 4. Look for the value next to IP Address
+> 
+> **PC Users**
+> 
+> To find your IP address:
+> 
+> 1. Open up a cmd prompt
+> 2. Type `ipconfig /all`
+> 3. Look for your main ethernet adapter
+> 4. Realize that if you need these directions, it's unlikely that you'll be able to use this application, sorry
 
 With that information, you should execute the script using something like this:
 
